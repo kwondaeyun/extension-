@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Live Voice Subtitler",
+  "version": "1.0.0",
+  "description": "현재 탭의 오디오를 인식해 한국어 자막으로 보여줍니다.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "sidePanel",
+    "scripting",
+    "storage",
+    "tabCapture"
+  ],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Live Voice Subtitler 열기"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

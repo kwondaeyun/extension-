@@ -10,9 +10,11 @@
     "sidePanel",
     "scripting",
     "storage",
-    "tabCapture"
+    "tabCapture",
+    "tabs"
   ],
   "host_permissions": [
+    "<all_urls>",
     "https://api.groq.com/*",
     "https://generativelanguage.googleapis.com/*"
   ],

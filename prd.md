@@ -9,7 +9,7 @@
 
 1. **외부 API 사용:**
    - Groq API (`whisper-large-v3-turbo`)를 통한 초고속 음성 인식(STT)
-   - Google Gemini API (`gemini-2.5-flash`) 또는 Groq LLM을 통한 번역 및 수동 핵심 요약
+   - Google Gemini API (`gemini-3.5-flash-lite`) 또는 Groq LLM을 통한 번역 및 수동 핵심 요약
 2. **크롬 내장 API 사용:**
    - `chrome.tabCapture`: 현재 활성 탭의 오디오 스트림 추출
    - `chrome.offscreen`: 백그라운드 오디오 녹음 및 청크 분할 처리

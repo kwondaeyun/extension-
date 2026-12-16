@@ -13,15 +13,22 @@
         <p class="eyebrow">LIVE TAB VOICE SUBTITLER</p>
         <h1>실시간 보이스 자막</h1>
       </div>
-      <span id="statusBadge" class="status">대기 중</span>
+      <div class="header-actions">
+        <span id="statusBadge" class="status">대기 중</span>
+        <button id="reloadExtension" class="refresh-button" type="button" title="확장 프로그램 새로고침" aria-label="확장 프로그램 새로고침">↻</button>
+        <div class="panel-font-controls" aria-label="사이드 패널 글씨 크기">
+          <button id="panelFontDecrease" class="font-button" type="button" title="글씨 작게" aria-label="글씨 작게">가-</button>
+          <button id="panelFontIncrease" class="font-button" type="button" title="글씨 크게" aria-label="글씨 크게">가+</button>
+        </div>
+      </div>
     </header>
 
     <section class="card settings">
       <div class="section-heading">
         <div><h2>API 설정</h2><p>키는 이 브라우저에만 저장됩니다.</p></div>
-        <button id="settingsToggle" class="text-button" type="button" aria-expanded="true">접기</button>
+        <button id="settingsToggle" class="text-button" type="button" aria-expanded="false">펼치기</button>
       </div>
-      <div id="settingsBody">
+      <div id="settingsBody" hidden>
         <label for="groqKey">Groq API 키 <span>음성 인식</span></label>
         <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_..." spellcheck="false">
         <label for="geminiKey">Gemini API 키 <span>번역 · 요약</span></label>
@@ -33,28 +40,65 @@
     <section class="controls">
       <button id="startButton" class="button primary" type="button"><span>▶</span> 자막 시작</button>
       <button id="stopButton" class="button danger" type="button" disabled><span>■</span> 중지</button>
-      <button id="demoButton" class="button demo" type="button">데모 테스트</button>
-      <label class="overlay-toggle"><input id="showOverlay" type="checkbox" checked><span>페이지 오버레이 표시</span></label>
+      <label class="overlay-toggle"><input id="showOverlay" type="checkbox" checked><span>자막 창 표시</span></label>
+      <div class="overlay-style-controls">
+        <label class="overlay-color-control" for="overlayBackgroundColor">
+          <span>배경</span>
+          <select id="overlayBackgroundColor">
+            <option value="default">기본 반투명 검정</option>
+            <option value="black">완전 검정</option>
+            <option value="navy">짙은 남색</option>
+            <option value="white">반투명 흰색</option>
+            <option value="gray">반투명 회색</option>
+          </select>
+        </label>
+        <label class="overlay-color-control" for="overlayTextColor">
+          <span>글씨</span>
+          <select id="overlayTextColor">
+            <option value="default">기본 흰색</option>
+            <option value="yellow">노란색</option>
+            <option value="sky">하늘색</option>
+            <option value="lime">연두색</option>
+            <option value="black">검정색</option>
+          </select>
+        </label>
+        <label class="overlay-default-toggle">
+          <input id="overlayDefaultColors" type="checkbox" checked>
+          <span>기본으로 변경</span>
+        </label>
+      </div>
     </section>
 
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
     <section class="card transcript-card">
       <div class="section-heading">
-        <div><h2>자막 기록 <span id="subtitleCount" class="count">0</span></h2><p>원문은 번역문과 함께 보존됩니다.</p></div>
+        <div>
+          <div class="subtitle-heading">
+            <h2>자막 기록 <span id="subtitleCount" class="count">0</span></h2>
+          </div>
+          <p>원문은 번역문과 함께 보존됩니다.</p>
+        </div>
         <label class="toggle"><input id="showOriginal" type="checkbox"><span>원문 보기</span></label>
       </div>
-      <div id="subtitleList" class="subtitle-list">
-        <div id="emptyState" class="empty">아직 자막이 없습니다.<br>데모 테스트로 먼저 확인해 보세요.</div>
-      </div>
+      <div id="subtitleList" class="subtitle-list"></div>
     </section>
 
     <section class="card summary-card">
       <div class="section-heading">
         <div><h2>대화 요약</h2><p>요약은 버튼을 누를 때만 생성됩니다.</p></div>
       </div>
-      <button id="summaryButton" class="button secondary full" type="button">✦ 전체 대화 요약하기</button>
-      <div id="summaryOutput" class="summary-output" hidden></div>
+      <div class="summary-range">
+        <label><span>시작</span><input id="summaryStart" type="text" inputmode="numeric" placeholder="예: 02:30" aria-label="요약 시작 시간"></label>
+        <span class="range-separator">~</span>
+        <label><span>종료</span><input id="summaryEnd" type="text" inputmode="numeric" placeholder="예: 15:00" aria-label="요약 종료 시간"></label>
+        <button id="clearSummaryRange" class="text-button range-clear" type="button">구간 초기화</button>
+      </div>
+      <div class="summary-buttons">
+        <button id="summaryAllButton" class="button secondary" type="button">전체 요약</button>
+        <button id="summaryRangeButton" class="button secondary" type="button">구간 요약</button>
+      </div>
+      <div id="summaryList" class="summary-list"></div>
     </section>
 
     <section class="export-row" aria-label="내보내기">
